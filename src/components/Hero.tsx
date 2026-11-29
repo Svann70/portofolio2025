@@ -46,7 +46,7 @@ const Hero = () => {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[100dvh] flex items-end overflow-hidden"
+      className="relative min-h-[100dvh] flex items-center lg:items-end overflow-hidden"
       style={{ background: 'var(--paper)' }}
     >
       {/* ==========================================
@@ -289,10 +289,10 @@ const Hero = () => {
           MAIN TEXT CONTENT
           ========================================== */}
       <motion.div
-        className="w-full px-6 sm:px-8 lg:px-12 xl:px-16 pb-12 sm:pb-20 lg:pb-28 relative z-20"
+        className="w-full px-6 sm:px-8 lg:px-12 xl:px-16 pb-10 sm:pb-14 lg:pb-16 relative z-20"
         style={{ opacity }}
       >
-        <div className="pt-24 sm:pt-32 lg:pt-36 mb-12 sm:mb-20" />
+        <div className="pt-20 sm:pt-24 lg:pt-28 mb-4 sm:mb-8" />
 
         <div className="max-w-4xl">
           <motion.div
@@ -303,7 +303,7 @@ const Hero = () => {
           >
             <span className="inline-block w-2 h-2 rounded-full" style={{ background: 'var(--accent)' }} />
             <span className="text-sm" style={{ color: 'var(--gray-3)' }}>
-              Software Engineer &amp; UI/UX Designer
+              Software Engineer &amp; UI/UX Designer · Depok, Indonesia
             </span>
           </motion.div>
 
@@ -313,7 +313,7 @@ const Hero = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
               className="font-serif italic leading-[0.88] tracking-[-0.03em]"
-              style={{ fontSize: 'clamp(3rem, 10vw, 8rem)', color: 'var(--ink)' }}
+              style={{ fontSize: 'clamp(3rem, 9.5vw, 7.5rem)', color: 'var(--ink)' }}
             >
               Ivander
             </motion.h1>
@@ -322,7 +322,7 @@ const Hero = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
               className="leading-[0.88] tracking-[-0.04em] font-light"
-              style={{ fontSize: 'clamp(3rem, 10vw, 8rem)', color: 'var(--ink)' }}
+              style={{ fontSize: 'clamp(3rem, 9.5vw, 7.5rem)', color: 'var(--ink)' }}
             >
               Daniel<span style={{ color: 'var(--accent)' }}>.</span>
             </motion.h1>
@@ -332,7 +332,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
-            className="mt-8 text-sm sm:text-base leading-relaxed max-w-md"
+            className="mt-6 text-sm sm:text-base leading-relaxed max-w-lg"
             style={{ color: 'var(--gray-2)' }}
           >
             Crafting intuitive interfaces through thoughtful design
@@ -340,16 +340,43 @@ const Hero = () => {
             across Next.js, Go, and PostgreSQL, building digital
             experiences that feel natural and considered.
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+            className="mt-7 flex flex-wrap items-center gap-3"
+          >
+            <a
+              href="#works"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-sm rounded-full transition-all duration-300 hover:translate-y-[-2px]"
+              style={{ background: 'var(--ink)', color: 'var(--paper)' }}
+            >
+              View Selected Works
+            </a>
+            <a
+              href="/IvanderDanielN-CV-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 text-sm rounded-full border transition-all duration-300 hover:bg-[var(--paper-warm)]"
+              style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
+            >
+              <span>Download CV (PDF)</span>
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M1 13L13 1M13 1H4M13 1V10" />
+              </svg>
+            </a>
+          </motion.div>
         </div>
 
         {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.3, duration: 0.8 }}
-          className="mt-14 sm:mt-20"
+          transition={{ delay: 0.5, duration: 0.5 }}
+          className="mt-8 sm:mt-12"
         >
-          <a href="#works" className="flex items-center gap-3 group">
+          <a href="#works" className="inline-flex items-center gap-3 group min-h-[44px]">
             <span className="text-sm" style={{ color: 'var(--gray-3)' }}>
               Scroll to explore
             </span>

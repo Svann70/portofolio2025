@@ -52,7 +52,7 @@ const Header = () => {
           </a>
 
           {/* Desktop Nav */}
-          <ul className="hidden md:flex items-center gap-10">
+          <ul className="hidden md:flex items-center gap-8 lg:gap-10">
             {navItems.map((item, i) => (
               <motion.li
                 key={item.label}
@@ -69,11 +69,27 @@ const Header = () => {
                 </a>
               </motion.li>
             ))}
+            <motion.li
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <a
+                href="/IvanderDanielN-CV-2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono uppercase tracking-[0.1em] rounded-full border transition-colors duration-200 hover:bg-[var(--paper-warm)]"
+                style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
+              >
+                <span>Resume</span>
+              </a>
+            </motion.li>
           </ul>
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5"
+            type="button"
+            className="md:hidden relative z-50 w-11 h-11 flex flex-col items-center justify-center gap-1.5"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
@@ -126,6 +142,26 @@ const Header = () => {
                   </span>
                 </motion.a>
               ))}
+              <motion.a
+                href="/IvanderDanielN-CV-2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  document.body.style.overflow = '';
+                  setIsMobileMenuOpen(false);
+                }}
+                initial={{ x: -30, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: -30, opacity: 0 }}
+                transition={{ delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-2 pt-2 font-mono text-sm uppercase tracking-[0.1em]"
+                style={{ color: 'var(--accent-text)' }}
+              >
+                <span>Resume (PDF)</span>
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M1 13L13 1M13 1H4M13 1V10" />
+                </svg>
+              </motion.a>
             </div>
 
             <motion.div
@@ -135,11 +171,11 @@ const Header = () => {
               className="absolute bottom-10 left-10 flex items-center gap-5"
             >
               <a href="mailto:ivanderdaniel79@gmail.com"
-                className="font-mono text-xs" style={{ color: 'var(--gray-4)' }}>Email</a>
+                className="font-mono text-xs py-2" style={{ color: 'var(--gray-3)' }}>Email</a>
               <a href="https://github.com/Svann70" target="_blank" rel="noopener noreferrer"
-                className="font-mono text-xs" style={{ color: 'var(--gray-4)' }}>Github</a>
+                className="font-mono text-xs py-2" style={{ color: 'var(--gray-3)' }}>Github</a>
               <a href="https://www.linkedin.com/in/ivander-daniel-napitupulu-04a465275/" target="_blank" rel="noopener noreferrer"
-                className="font-mono text-xs" style={{ color: 'var(--gray-4)' }}>LinkedIn</a>
+                className="font-mono text-xs py-2" style={{ color: 'var(--gray-3)' }}>LinkedIn</a>
             </motion.div>
           </motion.div>
         )}

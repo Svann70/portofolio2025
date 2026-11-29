@@ -37,17 +37,17 @@ const Footer = () => {
         </motion.div>
 
         {/* Bottom */}
-        <div className="pt-8 border-t" style={{ borderColor: 'rgba(246, 243, 238, 0.08)' }}>
+        <div className="pt-8 border-t" style={{ borderColor: 'rgba(246, 243, 238, 0.14)' }}>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p className="font-mono text-[0.6rem] tracking-[0.1em]" style={{ color: 'rgba(246, 243, 238, 0.25)' }}>
+            <p className="font-mono text-[0.65rem] tracking-[0.1em]" style={{ color: 'rgba(246, 243, 238, 0.72)' }}>
               © {currentYear} Ivander Daniel Napitupulu
             </p>
 
             <motion.a
               href="#"
-              className="font-mono text-xs flex items-center gap-1"
-              style={{ color: 'rgba(246, 243, 238, 0.3)' }}
-              whileHover={{ y: -1, color: 'rgba(246, 243, 238, 0.6)' }}
+              className="font-mono text-xs flex items-center gap-1 min-h-[44px] px-2"
+              style={{ color: 'rgba(246, 243, 238, 0.72)' }}
+              whileHover={{ y: -1, color: 'rgba(246, 243, 238, 0.95)' }}
             >
               Back to top ↑
             </motion.a>

@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { profileImage, works } from '@/data/works';
+import OptimizedImage from './OptimizedImage';
 
 const skills = {
   'Technical': ['Python', 'Go', 'JavaScript', 'Next.js', 'React', 'HTML/CSS', 'C++', 'MySQL', 'PostgreSQL', 'Git', 'Microsoft Excel'],
@@ -9,7 +11,7 @@ const skills = {
 
 const stats = [
   { label: 'GPA', value: '3.96' },
-  { label: 'Projects', value: '10+' },
+  { label: 'Projects', value: String(works.length) },
   { label: 'Semester', value: '3rd' },
   { label: 'Focus', value: 'UI/UX' },
 ];
@@ -67,10 +69,13 @@ const About = () => {
             {/* Profile */}
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               <div className="w-36 h-36 sm:w-44 sm:h-44 flex-shrink-0 overflow-hidden rounded-2xl">
-                <img
-                  src="/fotoprofil.jpg"
+                <OptimizedImage
+                  asset={profileImage}
                   alt="Ivander Daniel"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  sizes="(min-width: 640px) 176px, 144px"
+                  className="w-full h-full"
+                  imgClassName="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  fallbackLabel="Ivander Daniel"
                 />
               </div>
               <div className="flex-1">
@@ -79,7 +84,7 @@ const About = () => {
                 </h3>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
-                  <p className="font-mono text-xs" style={{ color: 'var(--accent)' }}>
+                  <p className="font-mono text-xs" style={{ color: 'var(--accent-text)' }}>
                     Software Engineer &amp; UI/UX Designer
                   </p>
                 </div>
@@ -137,7 +142,7 @@ const About = () => {
                   <div className="font-serif italic text-2xl sm:text-3xl mb-0.5" style={{ color: 'var(--ink)' }}>
                     {stat.value}
                   </div>
-                  <div className="font-mono text-[0.55rem] uppercase tracking-[0.12em]" style={{ color: 'var(--gray-3)' }}>
+                  <div className="font-mono text-[0.6rem] uppercase tracking-[0.12em]" style={{ color: 'var(--gray-3)' }}>
                     {stat.label}
                   </div>
                 </motion.div>
@@ -171,7 +176,7 @@ const About = () => {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.05 * gi + i * 0.02 }}
-                        className="px-3.5 py-2 rounded-xl text-xs font-medium cursor-default transition-colors duration-300 hover:text-[var(--accent)]"
+                        className="px-3.5 py-2 rounded-xl text-xs font-medium cursor-default transition-colors duration-300 hover:text-[var(--accent-text)]"
                         style={{ background: 'var(--paper)', color: 'var(--ink)' }}
                       >
                         {item}

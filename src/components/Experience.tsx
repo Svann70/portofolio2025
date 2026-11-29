@@ -10,6 +10,15 @@ type Job = {
 
 const jobs: Job[] = [
   {
+    role: 'Co-Founder, Full-Stack Developer & Marketing Content',
+    org: 'TokenGateway (chat.tokengateway.dev)',
+    period: 'Jan 2026 - Present',
+    points: [
+      'Co-founded and built chat.tokengateway.dev with Next.js on the frontend and Go (Chi router, SSE reverse proxy) on the backend for real-time streaming responses and point-based wallet billing.',
+      'Used Hermes Agent in daily engineering workflows for code scaffolding and production debugging, and authored technical API guides to support product adoption.',
+    ],
+  },
+  {
     role: 'UI/UX Designer — Internship',
     org: 'PPKD Jakarta Selatan',
     period: 'Mar 2026 — Aug 2026',
@@ -84,18 +93,33 @@ const Experience = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 sm:mb-24"
+          className="mb-16 sm:mb-24 flex flex-col sm:flex-row sm:items-end justify-between gap-6"
         >
-          <div className="flex items-center gap-4 mb-4">
-            <div className="rule-accent" />
+          <div>
+            <div className="flex items-center gap-4 mb-4">
+              <div className="rule-accent" />
+            </div>
+            <h2
+              className="font-serif italic tracking-[-0.02em]"
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: 'var(--ink)', lineHeight: 1 }}
+            >
+              Work<br />
+              <span className="font-sans font-light not-italic">Experience</span>
+            </h2>
           </div>
-          <h2
-            className="font-serif italic tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: 'var(--ink)', lineHeight: 1 }}
+
+          <a
+            href="/IvanderDanielN-CV-2026.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 self-start sm:self-end min-h-[44px] px-5 py-2.5 rounded-full border font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200 hover:bg-[var(--paper-warm)]"
+            style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
           >
-            Work<br />
-            <span className="font-sans font-light not-italic">Experience</span>
-          </h2>
+            <span>Download CV (PDF)</span>
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M1 13L13 1M13 1H4M13 1V10" />
+            </svg>
+          </a>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
@@ -117,11 +141,11 @@ const Experience = () => {
                 <h3 className="text-lg font-medium mt-2" style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}>
                   {job.role}
                 </h3>
-                <p className="text-sm mb-3" style={{ color: 'var(--accent)' }}>{job.org}</p>
+                <p className="text-sm mb-3" style={{ color: 'var(--accent-text)' }}>{job.org}</p>
                 <ul className="space-y-2">
                   {job.points.map((p) => (
                     <li key={p} className="text-sm leading-relaxed flex gap-2" style={{ color: 'var(--gray-2)' }}>
-                      <span style={{ color: 'var(--gray-4)' }}>—</span>
+                      <span style={{ color: 'var(--gray-3)' }} aria-hidden="true">•</span>
                       <span>{p}</span>
                     </li>
                   ))}
@@ -182,12 +206,12 @@ const Experience = () => {
                 Organization
               </h4>
               <h3 className="text-base font-medium" style={{ color: 'var(--ink)' }}>{organization.role}</h3>
-              <p className="text-sm mb-1" style={{ color: 'var(--accent)' }}>{organization.org}</p>
-              <p className="font-mono text-[0.6rem] mb-4" style={{ color: 'var(--gray-4)' }}>{organization.period}</p>
+              <p className="text-sm mb-1" style={{ color: 'var(--accent-text)' }}>{organization.org}</p>
+              <p className="font-mono text-[0.65rem] mb-4" style={{ color: 'var(--gray-3)' }}>{organization.period}</p>
               <ul className="space-y-2">
                 {organization.points.map((p) => (
                   <li key={p} className="text-sm leading-relaxed flex gap-2" style={{ color: 'var(--gray-2)' }}>
-                    <span style={{ color: 'var(--gray-4)' }}>—</span>
+                    <span style={{ color: 'var(--gray-3)' }} aria-hidden="true">•</span>
                     <span>{p}</span>
                   </li>
                 ))}

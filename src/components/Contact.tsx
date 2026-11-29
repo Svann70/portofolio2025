@@ -55,10 +55,11 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="space-y-2">
               <div className="grid sm:grid-cols-2 gap-8">
                 <div>
-                  <label className="font-mono text-[0.65rem] uppercase tracking-[0.15em] block mb-1" style={{ color: 'var(--gray-3)' }}>
+                  <label htmlFor="contact-name" className="font-mono text-[0.65rem] uppercase tracking-[0.15em] block mb-1" style={{ color: 'var(--gray-3)' }}>
                     Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="name"
                     value={formData.name}
@@ -69,10 +70,11 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[0.65rem] uppercase tracking-[0.15em] block mb-1" style={{ color: 'var(--gray-3)' }}>
+                  <label htmlFor="contact-email" className="font-mono text-[0.65rem] uppercase tracking-[0.15em] block mb-1" style={{ color: 'var(--gray-3)' }}>
                     Email
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     value={formData.email}
@@ -84,10 +86,11 @@ const Contact = () => {
                 </div>
               </div>
               <div className="pt-6">
-                <label className="font-mono text-[0.65rem] uppercase tracking-[0.15em] block mb-1" style={{ color: 'var(--gray-3)' }}>
+                <label htmlFor="contact-message" className="font-mono text-[0.65rem] uppercase tracking-[0.15em] block mb-1" style={{ color: 'var(--gray-3)' }}>
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -102,13 +105,13 @@ const Contact = () => {
                 type="submit"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="mt-8 px-8 py-4 text-sm tracking-wide transition-all duration-300 rounded-full"
+                className="mt-8 min-h-[44px] px-8 py-4 text-sm tracking-wide transition-all duration-300 rounded-full"
                 style={{
                   background: 'var(--ink)',
                   color: 'var(--paper)',
                 }}
               >
-                Send Message →
+                Send Message
               </motion.button>
             </form>
           </motion.div>
@@ -149,9 +152,9 @@ const Contact = () => {
                   >
                     <div>
                       <span className="text-sm block" style={{ color: 'var(--ink)' }}>Github</span>
-                      <span className="font-mono text-xs" style={{ color: 'var(--gray-4)' }}>@Svann70</span>
+                      <span className="font-mono text-xs" style={{ color: 'var(--gray-3)' }}>@Svann70</span>
                     </div>
-                    <span className="text-xs group-hover:translate-x-1 transition-transform" style={{ color: 'var(--gray-3)' }}>→</span>
+                    <span className="text-xs group-hover:translate-x-1 transition-transform" style={{ color: 'var(--gray-3)' }} aria-hidden="true">→</span>
                   </a>
                   <a
                     href="https://www.linkedin.com/in/ivander-daniel-napitupulu-04a465275/"
@@ -162,9 +165,9 @@ const Contact = () => {
                   >
                     <div>
                       <span className="text-sm block" style={{ color: 'var(--ink)' }}>LinkedIn</span>
-                      <span className="font-mono text-xs" style={{ color: 'var(--gray-4)' }}>Ivander Daniel</span>
+                      <span className="font-mono text-xs" style={{ color: 'var(--gray-3)' }}>Ivander Daniel</span>
                     </div>
-                    <span className="text-xs group-hover:translate-x-1 transition-transform" style={{ color: 'var(--gray-3)' }}>→</span>
+                    <span className="text-xs group-hover:translate-x-1 transition-transform" style={{ color: 'var(--gray-3)' }} aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
@@ -200,8 +203,8 @@ const Contact = () => {
                 <p className="font-serif italic text-lg leading-relaxed" style={{ color: 'var(--gray-2)' }}>
                   "Great design is not just what it looks like. It's how it works."
                 </p>
-                <span className="font-mono text-xs mt-3 block" style={{ color: 'var(--gray-4)' }}>
-                  — Steve Jobs
+                <span className="font-mono text-xs mt-3 block" style={{ color: 'var(--gray-3)' }}>
+                  Steve Jobs
                 </span>
               </motion.div>
             </div>
