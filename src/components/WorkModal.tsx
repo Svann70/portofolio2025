@@ -127,27 +127,20 @@ const WorkModal = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-2 sm:inset-6 md:inset-8 lg:inset-y-8 lg:inset-x-14 xl:inset-x-24 z-50 overflow-hidden flex flex-col rounded-2xl"
+            className="fixed inset-2 sm:inset-6 md:inset-8 lg:inset-y-8 lg:inset-x-12 xl:inset-x-20 z-50 overflow-hidden flex flex-col rounded-2xl"
             style={{ background: 'var(--paper)' }}
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-3.5 border-b" style={{ borderColor: 'var(--gray-5)' }}>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
-                <span className="font-mono text-[0.65rem] uppercase tracking-[0.15em]" style={{ color: 'var(--gray-3)' }}>
-                  {categoryLabels[work.category]}
-                </span>
-                <span className="font-mono text-[0.65rem]" style={{ color: 'var(--gray-3)' }} aria-hidden="true">
-                  /
-                </span>
-                <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em]" style={{ color: 'var(--gray-3)' }}>
-                  {work.period}
-                </span>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium" style={{ color: 'var(--gray-3)' }}>
+                <span>{categoryLabels[work.category]}</span>
+                <span aria-hidden="true">·</span>
+                <span>{work.period}</span>
               </div>
 
               <div className="flex items-center gap-3">
                 {totalCount > 1 && (
-                  <span className="hidden sm:inline font-mono text-[0.65rem] tabular-nums" style={{ color: 'var(--gray-3)' }}>
+                  <span className="hidden sm:inline text-xs font-medium tabular-nums" style={{ color: 'var(--gray-3)' }}>
                     {counterLabel}
                   </span>
                 )}
@@ -171,12 +164,12 @@ const WorkModal = ({
               {/* Top Title & Summary Header */}
               <div className="pb-5 sm:pb-6 mb-6 border-b" style={{ borderColor: 'var(--gray-5)' }}>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
-                  <p className="font-mono text-xs" style={{ color: 'var(--accent-text)' }}>
+                  <p className="text-xs font-semibold" style={{ color: 'var(--accent-text)' }}>
                     {work.role}
                   </p>
                   {work.highlight && (
                     <span
-                      className="font-mono text-[0.65rem] px-2.5 py-0.5 rounded-full border"
+                      className="text-xs font-medium px-2.5 py-0.5 rounded-full border"
                       style={{
                         color: 'var(--ink)',
                         borderColor: 'var(--gray-5)',
@@ -189,8 +182,8 @@ const WorkModal = ({
                 </div>
                 <h2
                   id="work-modal-title"
-                  className="text-2xl sm:text-3xl lg:text-4xl font-medium mb-2.5"
-                  style={{ color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1.15 }}
+                  className="text-2xl sm:text-3xl lg:text-4xl font-semibold mb-2.5"
+                  style={{ color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1.2 }}
                 >
                   {work.title}
                 </h2>
@@ -199,8 +192,8 @@ const WorkModal = ({
                 </p>
               </div>
 
-              {/* 2-Column Case Study Body: Visual+Actions first in DOM so mobile sees image & CTA before long text */}
-              <div className="grid lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+              {/* 2-Column Case Study Body */}
+              <div className="grid lg:grid-cols-12 gap-7 lg:gap-9 items-start">
                 {/* Left Visual + Actions + Tech Column */}
                 <div className="lg:col-span-5 lg:sticky lg:top-0 space-y-5">
                   <div className="overflow-hidden rounded-xl" style={{ background: 'var(--paper-warm)' }}>
@@ -223,7 +216,7 @@ const WorkModal = ({
                           href={work.projectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm rounded-full transition-all duration-300 hover:translate-y-[-2px]"
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium rounded-full transition-all duration-300 hover:translate-y-[-2px]"
                           style={{
                             background: 'var(--ink)',
                             color: 'var(--paper)',
@@ -240,7 +233,7 @@ const WorkModal = ({
                           href={work.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm border rounded-full transition-all duration-300 hover:translate-y-[-2px]"
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-medium border rounded-full transition-all duration-300 hover:translate-y-[-2px]"
                           style={{
                             borderColor: 'var(--gray-5)',
                             color: 'var(--ink)',
@@ -256,7 +249,7 @@ const WorkModal = ({
                   )}
 
                   <div>
-                    <h3 className="font-mono text-[0.65rem] uppercase tracking-[0.15em] mb-2.5" style={{ color: 'var(--gray-3)' }}>
+                    <h3 className="text-xs font-semibold mb-2.5" style={{ color: 'var(--gray-3)' }}>
                       Technologies &amp; Scope
                     </h3>
                     <div className="flex flex-wrap gap-2">
@@ -267,43 +260,43 @@ const WorkModal = ({
                   </div>
                 </div>
 
-                {/* Right Narrative Column */}
-                <div className="lg:col-span-7 space-y-5">
+                {/* Right Narrative Column — crisp 2x2 grid on desktop */}
+                <div className="lg:col-span-7 space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-mono text-[0.7rem] uppercase tracking-[0.15em]" style={{ color: 'var(--ink)' }}>
+                    <h3 className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                       Process &amp; Outcome
                     </h3>
-                    <span className="font-mono text-[0.65rem]" style={{ color: 'var(--gray-3)' }}>
-                      4 steps
+                    <span className="text-xs font-medium" style={{ color: 'var(--gray-3)' }}>
+                      4 stages
                     </span>
                   </div>
 
-                  <div className="space-y-3.5">
+                  <div className="grid sm:grid-cols-2 gap-3.5">
                     {flowSteps.map((step, idx) => (
                       <div
                         key={step.index}
-                        className="p-4 sm:p-5 rounded-xl border"
+                        className="p-4 sm:p-5 rounded-xl border flex flex-col"
                         style={{
                           background: idx === 3 ? 'var(--paper-warm)' : 'transparent',
                           borderColor: 'var(--gray-5)',
                         }}
                       >
-                        <div className="flex items-center gap-2.5 mb-2">
+                        <div className="flex items-center gap-2 mb-2">
                           <span
-                            className="font-mono text-[0.65rem] tabular-nums"
+                            className="text-xs font-medium tabular-nums"
                             style={{ color: 'var(--gray-3)' }}
                           >
                             {step.index}
                           </span>
-                          <span className="w-1 h-1 rounded-full" style={{ background: 'var(--accent)' }} aria-hidden="true" />
+                          <span aria-hidden="true" style={{ color: 'var(--gray-4)' }}>·</span>
                           <h4
-                            className="font-mono text-xs uppercase tracking-[0.14em]"
+                            className="text-xs font-semibold"
                             style={{ color: 'var(--accent-text)' }}
                           >
                             {step.label}
                           </h4>
                         </div>
-                        <p className="text-sm leading-relaxed" style={{ color: 'var(--gray-1)' }}>
+                        <p className="text-sm leading-[1.65]" style={{ color: 'var(--gray-1)' }}>
                           {step.content}
                         </p>
                       </div>
@@ -324,14 +317,14 @@ const WorkModal = ({
                   onClick={onPrev}
                   disabled={!onPrev}
                   aria-disabled={!onPrev}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-[0.1em] border transition-colors duration-200 disabled:opacity-40"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold border transition-colors duration-200 disabled:opacity-40"
                   style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
                 >
                   <span aria-hidden="true">←</span>
                   <span>Previous</span>
                 </button>
 
-                <span className="font-mono text-[0.65rem] tabular-nums" style={{ color: 'var(--gray-3)' }}>
+                <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--gray-3)' }}>
                   {counterLabel}
                 </span>
 
@@ -340,7 +333,7 @@ const WorkModal = ({
                   onClick={onNext}
                   disabled={!onNext}
                   aria-disabled={!onNext}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-[0.1em] border transition-colors duration-200 disabled:opacity-40"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold border transition-colors duration-200 disabled:opacity-40"
                   style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
                 >
                   <span>Next</span>

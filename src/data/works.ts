@@ -1,4 +1,5 @@
 export type WorkCategory = 'web' | 'uiux' | 'design';
+export type PortfolioRole = 'all' | 'swe' | 'uiux';
 
 export interface OptimizedAsset {
   width: number;
@@ -23,6 +24,7 @@ export interface Work {
   id: string;
   title: string;
   category: WorkCategory;
+  tracks: Array<'swe' | 'uiux'>;
   role: string;
   period: string;
   highlight?: string;
@@ -180,12 +182,13 @@ export const works: Work[] = [
     id: '0a',
     title: 'chat.tokengateway.dev',
     category: 'web',
-    role: 'Co-Founder, Full-Stack Developer & Marketing Content',
+    tracks: ['swe'],
+    role: 'Co-Founder & Full-Stack Developer',
     period: 'Jan 2026 - Present',
     highlight: 'Live Product',
     featured: true,
     description:
-      'Consumer AI chat web platform and unified API gateway built with Next.js, Go Chi router, SSE streaming, and a point-based wallet.',
+      'Consumer AI chat platform and API gateway built with Next.js, Go Chi router, SSE streaming, and a point-based wallet.',
     image: assets.tokengateway,
     tags: ['Next.js', 'Go', 'SSE', 'Product'],
     projectUrl: 'https://tokengateway.dev',
@@ -204,12 +207,13 @@ export const works: Work[] = [
     id: '0b',
     title: 'FlashLingo',
     category: 'web',
-    role: 'Mobile Application Developer (AUS 2026 at NUS)',
+    tracks: ['swe'],
+    role: 'Mobile Application Developer',
     period: 'Aug 2026 - Present',
-    highlight: 'International Grant · AUS 2026 NUS',
+    highlight: 'AUS 2026 Grant at NUS',
     featured: true,
     description:
-      'Offline-first mobile language learning app initiated under the Airlangga Undergraduate Summer (AUS) 2026 program at NUS with local database storage and spaced repetition.',
+      'Offline-first mobile language learning app using embedded relational storage and spaced repetition.',
     image: assets.flashlingo,
     tags: ['Offline-First', 'Mobile', 'Local DB', 'UX'],
     flow: {
@@ -227,12 +231,13 @@ export const works: Work[] = [
     id: '0c',
     title: 'Satu Cakrawala',
     category: 'uiux',
+    tracks: ['uiux'],
     role: 'Product Designer',
     period: 'May 2026 - Sep 2026',
     highlight: 'Academic Platform',
     featured: true,
     description:
-      'End-to-end product design for an internal academic scheduling platform handling university timetables, room assignments, and lecturer allocations.',
+      'End-to-end product design and interactive code prototypes for university timetable, room, and lecturer scheduling.',
     image: assets.satucakrawala,
     tags: ['Figma', 'Product Design', 'Prototyping', 'UX Research'],
     flow: {
@@ -250,12 +255,13 @@ export const works: Work[] = [
     id: '0d',
     title: 'SILATIPE Website Redesign',
     category: 'uiux',
+    tracks: ['uiux'],
     role: 'UI/UX Designer Intern (PPKD Jakarta Selatan)',
     period: 'Mar 2026 - Aug 2026',
-    highlight: 'Government Internship',
+    highlight: 'Public Service Internship',
     featured: true,
     description:
-      'Redesign of the SILATIPE public vocational training portal at PPKD Jakarta Selatan with clearer trainee journeys and a reusable Figma design system.',
+      'Redesign of the SILATIPE vocational training portal with clearer trainee flows and a reusable Figma design system.',
     image: assets.silatipe,
     tags: ['Figma', 'Redesign', 'Wireframes', 'Design System'],
     flow: {
@@ -273,12 +279,13 @@ export const works: Work[] = [
     id: '2',
     title: 'PenDuduk App UI',
     category: 'uiux',
+    tracks: ['uiux'],
     role: 'UI/UX Designer',
     period: 'Nov 2025',
     highlight: 'Best Collaboration Award',
     featured: true,
     description:
-      'UI/UX design for PenDuduk, helping commuters find accessible parklet rest areas at bus stops and train stations. Best Collaboration Project, Ekonomi Kreatif Design Festival 2025.',
+      'Mobile UI/UX helping Jakarta commuters locate parklet rest areas around bus stops and train stations.',
     image: assets.penduduk,
     tags: ['Figma', 'Prototyping', 'User Research'],
     projectUrl:
@@ -298,10 +305,11 @@ export const works: Work[] = [
     id: '3',
     title: 'Library Book Borrowing System',
     category: 'web',
+    tracks: ['swe'],
     role: 'Full-Stack Web Developer',
     period: '2024',
     description:
-      'Database-driven web application built with PHP and MySQL to manage book catalog inventory, borrowing submissions, and return records.',
+      'Relational PHP and MySQL web app for book catalog management, loan submissions, and return tracking.',
     image: assets.peminjam,
     tags: ['PHP', 'MySQL', 'HTML', 'CSS'],
     flow: {
@@ -319,10 +327,11 @@ export const works: Work[] = [
     id: '4',
     title: 'Ecolingo App UI/UX Prototype',
     category: 'uiux',
+    tracks: ['uiux'],
     role: 'UI/UX Designer',
     period: '2025',
     description:
-      'UI/UX prototype for an environmental learning application using level progression maps, star mastery indicators, and community navigation.',
+      'Gamified environmental learning prototype in Figma featuring level progression paths and star ratings.',
     image: assets.ecolingo,
     tags: ['Figma', 'UI Design', 'Interaction', 'Education App'],
     projectUrl:
@@ -342,10 +351,11 @@ export const works: Work[] = [
     id: '5',
     title: 'Toiletku App UI/UX Prototype',
     category: 'uiux',
+    tracks: ['uiux'],
     role: 'UI/UX Designer',
     period: '2025',
     description:
-      'Location-based mobile UI/UX prototype helping city travelers locate nearby public toilets and inspect local context.',
+      'Map-first mobile UI/UX prototype helping urban travelers quickly locate nearby public restrooms.',
     image: assets.toiletku,
     tags: ['Figma', 'UI/UX', 'Mobile Design'],
     projectUrl:
@@ -365,12 +375,13 @@ export const works: Work[] = [
     id: '6',
     title: 'Path App UI/UX Prototype',
     category: 'uiux',
+    tracks: ['uiux'],
     role: 'UI/UX Designer (Jual Beli Musang Team)',
     period: 'Sep 2025 - Nov 2025',
     highlight: '2nd Place · Cakrawala Arena',
     featured: true,
     description:
-      'AI-assisted career guidance and structured learning path prototype. 2nd Place at UI/UX Competition Cakrawala Arena 2025.',
+      'AI-assisted student career guidance prototype with progress tracking and structured learning paths.',
     image: assets.path,
     tags: ['Figma', 'Prototyping', 'Education App'],
     projectUrl:
@@ -390,10 +401,11 @@ export const works: Work[] = [
     id: '7',
     title: 'Simple Data Input Form',
     category: 'web',
+    tracks: ['swe'],
     role: 'Web Developer',
     period: '2025',
     description:
-      'Foundational HTML biodata entry form practicing semantic field grouping, radio options, and native submit/reset actions.',
+      'Foundational HTML biodata entry form practicing semantic inputs, radio grouping, and native submit controls.',
     image: assets.form,
     tags: ['HTML'],
     flow: {
@@ -411,12 +423,13 @@ export const works: Work[] = [
     id: '9',
     title: 'Othello Board Game AI',
     category: 'web',
+    tracks: ['swe'],
     role: 'Full-Stack & Game Logic Developer',
     period: '2025',
     description:
-      'Browser strategy board game with an AI opponent built using Minimax search and Fuzzy Logic alongside local two-player mode.',
+      'Browser strategy game featuring a Minimax + Fuzzy Logic AI opponent and local two-player play.',
     image: assets.othello,
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Vite', 'Typescript', 'Python'],
+    tags: ['React', 'TypeScript', 'Python', 'Vite'],
     projectUrl: 'https://othelloaigame.vercel.app',
     flow: {
       context:
@@ -433,12 +446,13 @@ export const works: Work[] = [
     id: '10',
     title: 'Interactive Physics Exhibition Website',
     category: 'web',
+    tracks: ['swe'],
     role: 'Frontend Developer & UI Designer',
     period: '2025',
     description:
-      'Interactive educational website built for a physics exhibition introducing Einstein postulates and Lorentz transformations.',
+      'Interactive educational website for a physics exhibition introducing Einstein postulates and Lorentz transformations.',
     image: assets.fisika,
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Vite', 'Typescript'],
+    tags: ['React', 'TypeScript', 'Vite', 'CSS'],
     projectUrl: 'https://fisikapostulat.vercel.app',
     flow: {
       context:
@@ -455,12 +469,13 @@ export const works: Work[] = [
     id: '11',
     title: 'Sport Poster MU vs City',
     category: 'design',
+    tracks: ['uiux'],
     role: 'Graphic Designer',
     period: 'Jan 2026',
     description:
-      'Matchday poster composition for Manchester United vs Manchester City built in Adobe Photoshop with layered cutouts and typography.',
+      'Matchday poster composition for Manchester United vs Manchester City built with layered cutouts in Photoshop.',
     image: assets.belajar1,
-    tags: ['Adobe Photoshop'],
+    tags: ['Adobe Photoshop', 'Typography'],
     projectUrl:
       'https://www.instagram.com/p/DTxpwmQk2o7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
     flow: {
@@ -478,12 +493,13 @@ export const works: Work[] = [
     id: '12',
     title: 'Sport Poster Lamine Yamal',
     category: 'design',
+    tracks: ['uiux'],
     role: 'Graphic Designer',
     period: 'Jan 2026',
     description:
-      'Duotone editorial football poster spotlighting Lamine Yamal using layered background silhouettes and masked headline typography.',
+      'Duotone editorial football poster spotlighting Lamine Yamal with masked headline typography.',
     image: assets.lamineYamal,
-    tags: ['Adobe Photoshop'],
+    tags: ['Adobe Photoshop', 'Typography'],
     projectUrl:
       'https://www.instagram.com/p/DTzU6N0E2HK/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
     flow: {

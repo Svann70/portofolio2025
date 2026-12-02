@@ -1,20 +1,13 @@
 import { motion } from 'framer-motion';
-import { profileImage, works } from '@/data/works';
+import { PortfolioRole, profileImage, works } from '@/data/works';
 import OptimizedImage from './OptimizedImage';
 
 const skills = {
   'Technical': ['Python', 'Go', 'JavaScript', 'Next.js', 'React', 'HTML/CSS', 'C++', 'MySQL', 'PostgreSQL', 'Git', 'Microsoft Excel'],
-  'AI & Tools': ['Hermes Agent', 'Autonomous AI Coding Agents', 'LLM APIs (OpenAI & Anthropic)', 'Figma', 'VSCode', 'Adobe Photoshop', 'Microsoft Office'],
+  'Design & AI Tools': ['Figma', 'Adobe Photoshop', 'Hermes Agent', 'Autonomous AI Coding Agents', 'LLM APIs (OpenAI & Anthropic)', 'VSCode', 'Microsoft Office'],
   'Soft': ['Teamwork', 'Communication', 'Time Management', 'Problem Solving', 'Critical Thinking', 'Creativity'],
   'Languages': ['Indonesian (Native)', 'English (Intermediate)'],
 };
-
-const stats = [
-  { label: 'GPA', value: '3.96' },
-  { label: 'Projects', value: String(works.length) },
-  { label: 'Semester', value: '3rd' },
-  { label: 'Focus', value: 'UI/UX' },
-];
 
 const education = [
   {
@@ -29,7 +22,24 @@ const education = [
   },
 ];
 
-const About = () => {
+interface AboutProps {
+  role?: PortfolioRole;
+}
+
+const About = ({ role = 'all' }: AboutProps) => {
+  const focusLabel = role === 'swe' ? 'Engineering' : role === 'uiux' ? 'UI/UX Design' : 'Full-Stack';
+  const stats = [
+    { label: 'GPA', value: '3.96' },
+    { label: 'Projects', value: String(works.length) },
+    { label: 'Semester', value: '3rd' },
+    { label: 'Focus', value: focusLabel },
+  ];
+
+  const skillEntries = Object.entries(skills);
+  const orderedSkills = role === 'uiux'
+    ? [skillEntries[1], skillEntries[0], skillEntries[2], skillEntries[3]]
+    : skillEntries;
+
   return (
     <section id="about" className="py-20 sm:py-32 relative" style={{ background: 'var(--paper-warm)' }}>
       <div className="px-6 sm:px-8 lg:px-12 xl:px-16">
@@ -82,12 +92,9 @@ const About = () => {
                 <h3 className="text-xl sm:text-2xl font-medium mb-1" style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}>
                   Ivander Daniel Napitupulu
                 </h3>
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
-                  <p className="font-mono text-xs" style={{ color: 'var(--accent-text)' }}>
-                    Software Engineer &amp; UI/UX Designer
-                  </p>
-                </div>
+                <p className="font-mono text-xs mb-4" style={{ color: 'var(--accent-text)' }}>
+                  Software Engineer &amp; UI/UX Designer
+                </p>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--gray-2)' }}>
                   Curious and fast-learning Computer Science student with a dual
                   focus on software engineering and UI/UX design. Hands-on
@@ -160,7 +167,7 @@ const About = () => {
             id="skills"
           >
             <div className="space-y-10">
-              {Object.entries(skills).map(([group, items], gi) => (
+              {orderedSkills.map(([group, items], gi) => (
                 <div key={group}>
                   <h4
                     className="font-mono text-[0.65rem] uppercase tracking-[0.15em] mb-4"

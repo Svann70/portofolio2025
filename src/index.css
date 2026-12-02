@@ -12,6 +12,7 @@
     --ink: #1a1a1a;
     --paper: #f6f3ee;
     --paper-warm: #ede8df;
+    --paper-translucent: rgba(246, 243, 238, 0.92);
     --accent: #c85a3a;
     --accent-text: #9e4226;
     --accent-muted: rgba(200, 90, 58, 0.15);
@@ -31,7 +32,7 @@
     --secondary-foreground: 0 0% 20%;
     --muted: 40 8% 90%;
     --muted-foreground: 0 0% 36%;
-    --accent: 15 55% 50%;
+    --accent-hsl: 15 55% 50%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -39,6 +40,40 @@
     --input: 40 10% 85%;
     --ring: 15 55% 50%;
     --radius: 0px;
+  }
+
+  :root[data-role='swe'],
+  [data-role='swe'] {
+    --ink: #111827;
+    --paper: #f2f5f9;
+    --paper-warm: #e6ecf4;
+    --paper-translucent: rgba(242, 245, 249, 0.92);
+    --accent: #2563eb;
+    --accent-text: #1d4ed8;
+    --accent-muted: rgba(37, 99, 235, 0.14);
+    --accent-hsl: 221 83% 53%;
+    --gray-1: #1e293b;
+    --gray-2: #334155;
+    --gray-3: #475569;
+    --gray-4: #758499;
+    --gray-5: #cfd7e3;
+  }
+
+  :root[data-role='uiux'],
+  [data-role='uiux'] {
+    --ink: #132019;
+    --paper: #f2f6f3;
+    --paper-warm: #e4ece6;
+    --paper-translucent: rgba(242, 246, 243, 0.92);
+    --accent: #1e7a5c;
+    --accent-text: #145c44;
+    --accent-muted: rgba(30, 122, 92, 0.14);
+    --accent-hsl: 160 60% 30%;
+    --gray-1: #1f3027;
+    --gray-2: #36493f;
+    --gray-3: #4b5e54;
+    --gray-4: #778a80;
+    --gray-5: #cad5ce;
   }
 }
 
@@ -54,15 +89,16 @@
 
   body {
     @apply antialiased;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     overflow-x: hidden;
     min-height: 100dvh;
     background: var(--paper);
     color: var(--ink);
+    transition: background-color 0.45s ease, color 0.35s ease;
     cursor: default;
     font-size: 16px;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
   }
 
   a[href],
@@ -187,12 +223,12 @@ body::after {
 .tag-pill {
   display: inline-block;
   padding: 4px 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   border: 1px solid var(--gray-5);
-  color: var(--gray-3);
+  color: var(--gray-2);
   border-radius: 100px;
   transition: all 0.3s ease;
 }
@@ -230,7 +266,7 @@ body::after {
   border-bottom: 1px solid var(--gray-5);
   color: var(--ink);
   padding: 16px 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 1rem;
   transition: border-color 0.4s ease;
   outline: none;
@@ -293,10 +329,10 @@ body::after {
    ============================================ */
 
 .filter-btn {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
   min-height: 44px;
   padding: 8px 16px;
   display: inline-flex;

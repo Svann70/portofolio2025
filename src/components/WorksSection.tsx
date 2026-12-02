@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { categories, works, Work } from '@/data/works';
+import { PortfolioRole, works, Work } from '@/data/works';
 import OptimizedImage from './OptimizedImage';
 import WorkModal from './WorkModal';
 
@@ -9,6 +9,15 @@ const categoryLabelMap: Record<Work['category'], string> = {
   uiux: 'UI/UX',
   design: 'Design',
 };
+
+type WorksFilter = 'featured' | 'swe' | 'uiux' | '';
+
+const filterOptions: Array<{ id: WorksFilter; label: string }> = [
+  { id: 'featured', label: 'Highlights' },
+  { id: 'swe', label: 'Engineering' },
+  { id: 'uiux', label: 'UI/UX & Design' },
+  { id: '', label: 'All' },
+];
 
 const WORK_HASH_PREFIX = '#work=';
 
@@ -19,34 +28,47 @@ const getWorkIdFromHash = (): string | null => {
   return decodeURIComponent(hash.slice(WORK_HASH_PREFIX.length));
 };
 
-const WorksSection = () => {
+const getFilterForRole = (role: PortfolioRole): WorksFilter => {
+  if (role === 'swe') return 'swe';
+  if (role === 'uiux') return 'uiux';
+  return 'featured';
+};
+
+interface WorksSectionProps {
+  role?: PortfolioRole;
+}
+
+const WorksSection = ({ role = 'all' }: WorksSectionProps) => {
   const initialHashId = getWorkIdFromHash();
   const initialWork = initialHashId ? works.find((w) => w.id === initialHashId) : undefined;
 
-  const [activeCategory, setActiveCategory] = useState<string>(() =>
-    initialWork && !initialWork.featured ? '' : 'featured'
-  );
+  const [activeFilter, setActiveFilter] = useState<WorksFilter>(() => {
+    if (initialWork && !initialWork.featured) return '';
+    return getFilterForRole(role);
+  });
   const [selectedWorkId, setSelectedWorkId] = useState<string | null>(() =>
     initialWork ? initialWork.id : null
   );
   const [isModalOpen, setIsModalOpen] = useState<boolean>(() => Boolean(initialWork));
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const filteredWorks = useMemo(() => {
-    if (activeCategory === '') return works;
-    if (activeCategory === 'featured') return works.filter((work) => work.featured);
-    return works.filter((work) => work.category === activeCategory);
-  }, [activeCategory]);
+  useEffect(() => {
+    setActiveFilter(getFilterForRole(role));
+  }, [role]);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {
+  const filteredWorks = useMemo(() => {
+    if (activeFilter === '') return works;
+    if (activeFilter === 'featured') return works.filter((work) => work.featured);
+    return works.filter((work) => work.tracks.includes(activeFilter));
+  }, [activeFilter]);
+
+  const filterCounts = useMemo(() => {
+    return {
       '': works.length,
       featured: works.filter((w) => w.featured).length,
-    };
-    for (const work of works) {
-      counts[work.category] = (counts[work.category] || 0) + 1;
-    }
-    return counts;
+      swe: works.filter((w) => w.tracks.includes('swe')).length,
+      uiux: works.filter((w) => w.tracks.includes('uiux')).length,
+    } as Record<WorksFilter, number>;
   }, []);
 
   const selectedIndex = useMemo(
@@ -65,7 +87,7 @@ const WorksSection = () => {
       const matched = hashId ? works.find((w) => w.id === hashId) : undefined;
       if (matched) {
         if (!matched.featured) {
-          setActiveCategory('');
+          setActiveFilter('');
         }
         setSelectedWorkId(matched.id);
         setIsModalOpen(true);
@@ -96,8 +118,8 @@ const WorksSection = () => {
     }
   }, []);
 
-  const handleCategoryClick = (id: string) => {
-    setActiveCategory((prev) => (prev === id && id !== '' && id !== 'featured' ? 'featured' : id));
+  const handleFilterClick = (id: WorksFilter) => {
+    setActiveFilter((prev) => (prev === id && id !== '' && id !== 'featured' ? 'featured' : id));
   };
 
   const handleWorkClick = (work: Work, triggerEl: HTMLButtonElement | null) => {
@@ -137,7 +159,7 @@ const WorksSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-12 sm:mb-16"
+          className="mb-10 sm:mb-14"
         >
           <div className="flex items-start justify-between flex-col lg:flex-row gap-6">
             <div>
@@ -164,22 +186,22 @@ const WorksSection = () => {
                 aria-label="Filter projects by category"
                 className="flex flex-wrap items-center gap-2"
               >
-                {categories.map((cat) => {
-                  const isActive = activeCategory === cat.id;
-                  const count = categoryCounts[cat.id] || 0;
+                {filterOptions.map((opt) => {
+                  const isActive = activeFilter === opt.id;
+                  const count = filterCounts[opt.id] || 0;
                   return (
                     <button
-                      key={cat.id || 'all'}
+                      key={opt.id || 'all'}
                       type="button"
                       aria-pressed={isActive}
-                      aria-label={`${cat.label} (${count})`}
-                      onClick={() => handleCategoryClick(cat.id)}
+                      aria-label={`${opt.label} (${count})`}
+                      onClick={() => handleFilterClick(opt.id)}
                       className={`filter-btn gap-2 ${isActive ? 'active' : ''}`}
                     >
-                      <span>{cat.label}</span>{' '}
+                      <span>{opt.label}</span>{' '}
                       <span
                         aria-hidden="true"
-                        className="tabular-nums text-[0.65rem]"
+                        className="tabular-nums text-xs"
                         style={{ color: isActive ? 'var(--accent-text)' : 'var(--gray-3)' }}
                       >
                         {count}
@@ -188,25 +210,25 @@ const WorksSection = () => {
                   );
                 })}
               </div>
-              <p className="font-mono text-[0.65rem]" style={{ color: 'var(--gray-3)' }} aria-live="polite">
+              <p className="text-xs font-medium" style={{ color: 'var(--gray-3)' }} aria-live="polite">
                 Showing {filteredWorks.length} of {works.length} projects
               </p>
             </div>
           </div>
         </motion.div>
 
-        {/* Projects — horizontal list with alternating layout */}
+        {/* Projects — clean editorial list */}
         {filteredWorks.length === 0 ? (
           <div
             className="py-12 px-6 rounded-xl border text-center"
             style={{ background: 'var(--paper-warm)', borderColor: 'var(--gray-5)' }}
           >
             <p className="text-sm" style={{ color: 'var(--gray-2)' }}>
-              No projects match this category right now.
+              No projects match this filter right now.
             </p>
             <button
               type="button"
-              onClick={() => setActiveCategory('')}
+              onClick={() => setActiveFilter('')}
               className="mt-4 filter-btn active"
             >
               Show all projects
@@ -216,7 +238,7 @@ const WorksSection = () => {
           <motion.div className="space-y-1">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeCategory || 'all'}
+                key={activeFilter || 'all'}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -225,14 +247,13 @@ const WorksSection = () => {
               >
                 {filteredWorks.map((work, index) => {
                   const isEven = index % 2 === 0;
-                  const formattedIndex = String(index + 1).padStart(2, '0');
 
                   return (
                     <motion.article
                       key={work.id}
-                      initial={{ opacity: 0, y: 24 }}
+                      initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, delay: Math.min(index, 5) * 0.03, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.03, ease: [0.16, 1, 0.3, 1] }}
                       className="project-card group"
                     >
                       {/* Top border */}
@@ -259,62 +280,29 @@ const WorksSection = () => {
                             </div>
                           </div>
 
-                          {/* Content */}
+                          {/* Content — clean 3-layer editorial hierarchy */}
                           <div className="lg:col-span-6 lg:order-2 flex flex-col justify-center">
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-2">
-                              <span
-                                className="font-mono text-[0.65rem] tabular-nums"
-                                style={{ color: 'var(--gray-3)' }}
-                              >
-                                {formattedIndex}
-                              </span>
-                              <span
-                                className="inline-block w-1.5 h-1.5 rounded-full"
-                                style={{ background: 'var(--accent)' }}
-                              />
-                              <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em]" style={{ color: 'var(--gray-3)' }}>
-                                {categoryLabelMap[work.category]}
-                              </span>
-                              <span className="font-mono text-[0.65rem]" style={{ color: 'var(--gray-3)' }} aria-hidden="true">
-                                /
-                              </span>
-                              <span className="font-mono text-[0.65rem] uppercase tracking-[0.08em]" style={{ color: 'var(--gray-3)' }}>
-                                {work.period}
-                              </span>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1.5 text-xs font-medium" style={{ color: 'var(--gray-3)' }}>
+                              <span>{categoryLabelMap[work.category]}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{work.period}</span>
                               {work.highlight && (
-                                <span
-                                  className="font-mono text-[0.62rem] font-medium px-2 py-0.5 rounded-full border"
-                                  style={{
-                                    color: 'var(--accent-text)',
-                                    borderColor: 'var(--gray-5)',
-                                    background: 'var(--paper-warm)',
-                                  }}
-                                >
-                                  {work.highlight}
-                                </span>
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span style={{ color: 'var(--accent-text)' }}>{work.highlight}</span>
+                                </>
                               )}
                             </div>
 
                             <h3
-                              className="text-lg sm:text-xl lg:text-2xl font-medium mb-1 group-hover:translate-x-2 transition-transform duration-500"
-                              style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
+                              className="text-xl sm:text-2xl font-semibold mb-1.5 group-hover:translate-x-1.5 transition-transform duration-300"
+                              style={{ color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1.25 }}
                             >
                               {work.title}
                             </h3>
 
-                            <p className="font-mono text-[0.7rem] mb-2" style={{ color: 'var(--accent-text)' }}>
-                              {work.role}
-                            </p>
-
-                            <p className="text-sm line-clamp-2 mb-3" style={{ color: 'var(--gray-2)' }}>
+                            <p className="text-sm leading-relaxed line-clamp-2 mb-4 max-w-xl" style={{ color: 'var(--gray-2)' }}>
                               {work.description}
-                            </p>
-
-                            <p className="text-xs line-clamp-2 mb-4" style={{ color: 'var(--gray-3)' }}>
-                              <span className="font-mono uppercase tracking-[0.08em] mr-1.5" style={{ color: 'var(--ink)' }}>
-                                Outcome:
-                              </span>
-                              {work.flow.outcome}
                             </p>
 
                             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -323,14 +311,14 @@ const WorksSection = () => {
                                   <span key={tag} className="tag-pill">{tag}</span>
                                 ))}
                                 {work.tags.length > 3 && (
-                                  <span className="font-mono text-[0.65rem]" style={{ color: 'var(--gray-3)', padding: '3px 6px' }}>
+                                  <span className="text-xs font-medium px-1" style={{ color: 'var(--gray-3)' }}>
                                     +{work.tags.length - 3}
                                   </span>
                                 )}
                               </div>
 
                               <span
-                                className="lg:hidden font-mono text-[0.65rem] uppercase tracking-[0.1em] inline-flex items-center gap-1"
+                                className="lg:hidden text-xs font-semibold inline-flex items-center gap-1"
                                 style={{ color: 'var(--accent-text)' }}
                               >
                                 Read case study
@@ -345,7 +333,7 @@ const WorksSection = () => {
                           <div className={`lg:col-span-2 ${isEven ? 'lg:order-3' : 'lg:order-1'} hidden lg:flex items-center ${isEven ? 'justify-end' : 'justify-start'}`}>
                             <div className="flex items-center gap-2.5">
                               <span
-                                className="font-mono text-[0.65rem] uppercase tracking-[0.1em] opacity-75 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+                                className="text-xs font-medium opacity-80 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
                                 style={{ color: 'var(--accent-text)' }}
                               >
                                 Case study
@@ -370,12 +358,12 @@ const WorksSection = () => {
             {/* Final border */}
             <div className="h-px w-full" style={{ background: 'var(--gray-5)' }} />
 
-            {activeCategory === 'featured' && (
+            {activeFilter !== '' && (
               <div className="pt-8 flex justify-center">
                 <button
                   type="button"
-                  onClick={() => setActiveCategory('')}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full border font-mono text-xs uppercase tracking-[0.12em] transition-colors duration-200 hover:bg-[var(--paper-warm)]"
+                  onClick={() => setActiveFilter('')}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full border text-sm font-medium transition-colors duration-200 hover:bg-[var(--paper-warm)]"
                   style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
                 >
                   <span>View all {works.length} projects</span>

@@ -1,9 +1,44 @@
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { useRef, useEffect } from 'react';
 import LiquidEther from './LiquidEther';
+import type { PortfolioRole } from '@/data/works';
 
-const Hero = () => {
+interface HeroProps {
+  role?: PortfolioRole;
+  onRoleChange?: (role: PortfolioRole) => void;
+  isRevealed?: boolean;
+}
+
+const roleLiquidColors: Record<PortfolioRole, [string, string, string]> = {
+  all: ['#c85a3a', '#e8c4a0', '#d4a574'],
+  swe: ['#2563eb', '#93c5fd', '#60a5fa'],
+  uiux: ['#1e7a5c', '#a7d7c5', '#76b39d'],
+};
+
+const roleCopy: Record<PortfolioRole, { eyebrow: string; summary: string; ctaLabel: string }> = {
+  all: {
+    eyebrow: 'Software Engineer & UI/UX Designer · Depok, Indonesia',
+    summary:
+      'Computer Science student (GPA 3.96) building full-stack web apps with Next.js, Go, and PostgreSQL alongside user-centered interfaces in Figma.',
+    ctaLabel: 'View Selected Works',
+  },
+  swe: {
+    eyebrow: 'Software Engineer · Depok, Indonesia',
+    summary:
+      'Computer Science student (GPA 3.96) engineering production AI chat platforms, SSE Go backends, and offline-first mobile applications with Next.js, TypeScript, Python, and PostgreSQL.',
+    ctaLabel: 'View Engineering Works',
+  },
+  uiux: {
+    eyebrow: 'UI/UX & Product Designer · Depok, Indonesia',
+    summary:
+      'Computer Science student (GPA 3.96) designing public service portals, academic scheduling workflows, and competition-winning mobile apps with Figma, research, and rapid prototyping.',
+    ctaLabel: 'View Design Case Studies',
+  },
+};
+
+const Hero = ({ role = 'all', onRoleChange, isRevealed = true }: HeroProps) => {
   const containerRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
@@ -54,7 +89,8 @@ const Hero = () => {
           ========================================== */}
       <div className="absolute inset-0 z-0 opacity-30">
         <LiquidEther
-          colors={['#c85a3a', '#e8c4a0', '#d4a574']}
+          key={role}
+          colors={roleLiquidColors[role]}
           mouseForce={15}
           cursorSize={120}
           resolution={0.4}
@@ -296,69 +332,107 @@ const Hero = () => {
 
         <div className="max-w-4xl">
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="mb-4 flex items-center gap-3"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={isRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ delay: isRevealed ? 0.12 : 0, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-4"
           >
-            <span className="inline-block w-2 h-2 rounded-full" style={{ background: 'var(--accent)' }} />
-            <span className="text-sm" style={{ color: 'var(--gray-3)' }}>
-              Software Engineer &amp; UI/UX Designer · Depok, Indonesia
+            <span className="text-sm font-medium" style={{ color: 'var(--gray-3)' }}>
+              {roleCopy[role].eyebrow}
             </span>
           </motion.div>
 
           <motion.div style={{ y: y1 }}>
-            <motion.h1
-              initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-              className="font-serif italic leading-[0.88] tracking-[-0.03em]"
-              style={{ fontSize: 'clamp(3rem, 9.5vw, 7.5rem)', color: 'var(--ink)' }}
-            >
-              Ivander
-            </motion.h1>
-            <motion.h1
-              initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
-              className="leading-[0.88] tracking-[-0.04em] font-light"
-              style={{ fontSize: 'clamp(3rem, 9.5vw, 7.5rem)', color: 'var(--ink)' }}
-            >
-              Daniel<span style={{ color: 'var(--accent)' }}>.</span>
-            </motion.h1>
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={shouldReduceMotion ? false : { y: 80, opacity: 0 }}
+                animate={isRevealed || shouldReduceMotion ? { y: 0, opacity: 1 } : { y: 80, opacity: 0 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: isRevealed ? 0.18 : 0 }}
+                className="font-serif italic leading-[0.88] tracking-[-0.03em]"
+                style={{ fontSize: 'clamp(3rem, 9.5vw, 7.5rem)', color: 'var(--ink)' }}
+              >
+                Ivander
+              </motion.h1>
+            </div>
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={shouldReduceMotion ? false : { y: 80, opacity: 0 }}
+                animate={isRevealed || shouldReduceMotion ? { y: 0, opacity: 1 } : { y: 80, opacity: 0 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: isRevealed ? 0.28 : 0 }}
+                className="leading-[0.88] tracking-[-0.04em] font-light"
+                style={{ fontSize: 'clamp(3rem, 9.5vw, 7.5rem)', color: 'var(--ink)' }}
+              >
+                Daniel<span style={{ color: 'var(--accent)' }}>.</span>
+              </motion.h1>
+            </div>
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="mt-6 text-sm sm:text-base leading-relaxed max-w-lg"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={isRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ delay: isRevealed ? 0.36 : 0, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 text-sm sm:text-base leading-relaxed max-w-xl"
             style={{ color: 'var(--gray-2)' }}
           >
-            Crafting intuitive interfaces through thoughtful design
-            and clean code — Computer Science student (GPA 3.96) working
-            across Next.js, Go, and PostgreSQL, building digital
-            experiences that feel natural and considered.
+            {roleCopy[role].summary}
           </motion.p>
 
+          {onRoleChange && (
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={isRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ delay: isRevealed ? 0.44 : 0, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Select HRD role perspective"
+            >
+              <span className="text-xs font-medium mr-1" style={{ color: 'var(--gray-3)' }}>
+                Viewing as:
+              </span>
+              {([
+                { id: 'all', label: 'Both Roles' },
+                { id: 'swe', label: 'Software Engineer' },
+                { id: 'uiux', label: 'UI/UX Designer' },
+              ] as const).map((item) => {
+                const active = role === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onRoleChange(item.id)}
+                    className="min-h-[44px] px-4 py-2 rounded-full text-xs font-medium border transition-colors"
+                    style={{
+                      borderColor: active ? 'var(--ink)' : 'var(--gray-5)',
+                      background: active ? 'var(--ink)' : 'var(--paper-warm)',
+                      color: active ? 'var(--paper)' : 'var(--ink)',
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </motion.div>
+          )}
+
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.5 }}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={isRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ delay: isRevealed ? 0.52 : 0, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 flex flex-wrap items-center gap-3"
           >
             <a
               href="#works"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-sm rounded-full transition-all duration-300 hover:translate-y-[-2px]"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-sm font-medium rounded-full transition-all duration-300 hover:translate-y-[-2px]"
               style={{ background: 'var(--ink)', color: 'var(--paper)' }}
             >
-              View Selected Works
+              {roleCopy[role].ctaLabel}
             </a>
             <a
               href="/IvanderDanielN-CV-2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 text-sm rounded-full border transition-all duration-300 hover:bg-[var(--paper-warm)]"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 text-sm font-medium rounded-full border transition-all duration-300 hover:bg-[var(--paper-warm)]"
               style={{ borderColor: 'var(--gray-5)', color: 'var(--ink)' }}
             >
               <span>Download CV (PDF)</span>
@@ -371,9 +445,9 @@ const Hero = () => {
 
         {/* Scroll indicator */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={isRevealed || shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ delay: isRevealed ? 0.65 : 0, duration: 0.5 }}
           className="mt-8 sm:mt-12"
         >
           <a href="#works" className="inline-flex items-center gap-3 group min-h-[44px]">

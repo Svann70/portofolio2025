@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
+import type { PortfolioRole } from '@/data/works';
 
 type Job = {
   role: string;
   org: string;
   period: string;
+  track: 'swe' | 'uiux' | 'general';
   note?: string;
   points: string[];
 };
@@ -13,6 +15,7 @@ const jobs: Job[] = [
     role: 'Co-Founder, Full-Stack Developer & Marketing Content',
     org: 'TokenGateway (chat.tokengateway.dev)',
     period: 'Jan 2026 - Present',
+    track: 'swe',
     points: [
       'Co-founded and built chat.tokengateway.dev with Next.js on the frontend and Go (Chi router, SSE reverse proxy) on the backend for real-time streaming responses and point-based wallet billing.',
       'Used Hermes Agent in daily engineering workflows for code scaffolding and production debugging, and authored technical API guides to support product adoption.',
@@ -22,6 +25,7 @@ const jobs: Job[] = [
     role: 'UI/UX Designer — Internship',
     org: 'PPKD Jakarta Selatan',
     period: 'Mar 2026 — Aug 2026',
+    track: 'uiux',
     note: 'WFH',
     points: [
       'Redesigned the SILATIPE website to improve usability, visual clarity, and overall user experience.',
@@ -34,6 +38,7 @@ const jobs: Job[] = [
     role: 'UI/UX Designer',
     org: 'Student Government Association, Cakrawala University',
     period: 'Feb 2026 — Present',
+    track: 'uiux',
     points: [
       'Designed and developed the UI/UX for the Student Government Association landing page.',
       'Created user flows, wireframes, and high-fidelity prototypes using Figma.',
@@ -45,6 +50,7 @@ const jobs: Job[] = [
     role: 'Website Developer — Freelance',
     org: 'Depok, Indonesia',
     period: 'Dec 2025 — Present',
+    track: 'swe',
     points: [
       'Developed and deployed custom web applications using modern JavaScript, HTML/CSS, and relational database backends.',
       'Handled end-to-end client consultation, requirements analysis, implementation, testing, and production deployment.',
@@ -54,6 +60,7 @@ const jobs: Job[] = [
     role: 'Musician — Freelance',
     org: 'Depok, Indonesia',
     period: 'Dec 2023 — Present',
+    track: 'general',
     points: ['Performed as a musician for various events.'],
   },
 ];
@@ -82,7 +89,19 @@ const organization = {
   ],
 };
 
-const Experience = () => {
+interface ExperienceProps {
+  role?: PortfolioRole;
+}
+
+const Experience = ({ role = 'all' }: ExperienceProps) => {
+  const orderedJobs = role === 'all'
+    ? jobs
+    : [...jobs].sort((a, b) => {
+        const aMatch = a.track === role ? 0 : a.track === 'general' ? 2 : 1;
+        const bMatch = b.track === role ? 0 : b.track === 'general' ? 2 : 1;
+        return aMatch - bMatch;
+      });
+
   return (
     <section id="experience" className="py-20 sm:py-32 relative" style={{ background: 'var(--paper)' }}>
       <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'var(--gray-5)' }} />
@@ -125,7 +144,7 @@ const Experience = () => {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Jobs */}
           <div className="lg:col-span-7 space-y-12">
-            {jobs.map((job, i) => (
+            {orderedJobs.map((job, i) => (
               <motion.div
                 key={job.role + job.org}
                 initial={{ opacity: 0, y: 24 }}
